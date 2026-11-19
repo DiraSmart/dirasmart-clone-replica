@@ -484,6 +484,26 @@
         else window.addEventListener("load", schedule, { once: true });
       }
     </script>
+    <!-- Microsoft Clarity (grabaciones y mapas de calor) — diferido igual que GA4 -->
+    <script>
+      (function () {
+        var CLARITY_ID = "zfueh29nzu"; // ID del proyecto en clarity.microsoft.com (10 caracteres)
+        if (!CLARITY_ID || location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
+        var loadClarity = function () {
+          window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.clarity.ms/tag/" + CLARITY_ID;
+          document.head.appendChild(s);
+        };
+        var schedule = function () {
+          if (window.requestIdleCallback) requestIdleCallback(loadClarity, { timeout: 4000 });
+          else setTimeout(loadClarity, 1500);
+        };
+        if (document.readyState === "complete") schedule();
+        else window.addEventListener("load", schedule, { once: true });
+      })();
+    </script>
   </head>
 
   <body>

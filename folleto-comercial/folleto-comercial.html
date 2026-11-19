@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DiraSmart · Catálogo Comercial · Sistemas Integrados 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F6F1E7;
+      --cream-deep: #EFE8D9;
+      --paper: #FCFAF5;
+      --ink: #131D2C;
+      --ink-soft: #1F2B3D;
+      --charcoal: #2C2C2C;
+      --muted: #847C6E;
+      --muted-soft: #B5AC9A;
+      --line: #D9D1BF;
+      --line-soft: #E8E1CF;
+      --accent: #1396BC;
+      --warm: #B89968;
+    }
+
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    html { font-size: 11px; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--charcoal);
+      background: #C8C0B0;
+      margin: 0;
+      font-feature-settings: "kern", "liga", "calt";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .display { font-family: 'Fraunces', Georgia, serif; font-feature-settings: "ss01", "kern"; }
+    .ital { font-style: italic; font-weight: 400; }
+
+    .page {
+      width: 8.5in;
+      height: 11in;
+      margin: 0.5in auto;
+      background: var(--cream);
+      box-shadow: 0 8px 40px rgba(20, 32, 47, 0.18);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .page-paper { background: var(--paper); }
+    .page-deep { background: var(--cream-deep); }
+    .page-ink { background: var(--ink); color: var(--cream); }
+
+    @page { size: letter portrait; margin: 0; }
+
+    @media print {
+      body { background: var(--cream); }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        page-break-inside: avoid;
+      }
+      .page:last-child { page-break-after: auto; }
+      .no-print { display: none !important; }
+    }
+
+    .text-ink { color: var(--ink); }
+    .text-charcoal { color: var(--charcoal); }
+    .text-muted { color: var(--muted); }
+    .text-muted-soft { color: var(--muted-soft); }
+    .text-cream { color: var(--cream); }
+    .text-warm { color: var(--warm); }
+    .bg-ink { background-color: var(--ink); }
+    .bg-cream { background-color: var(--cream); }
+    .bg-cream-deep { background-color: var(--cream-deep); }
+    .bg-paper { background-color: var(--paper); }
+    .border-line { border-color: var(--line); }
+    .border-line-soft { border-color: var(--line-soft); }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .eyebrow-ink { color: var(--cream); opacity: 0.7; }
+
+    .numeral {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      font-feature-settings: "tnum", "lnum";
+    }
+
+    .rule { border-top: 1px solid var(--line); }
+    .rule-ink { border-top: 1px solid var(--ink); }
+    .rule-thick { border-top: 2px solid var(--ink); }
+    .rule-light { border-top: 1px solid var(--line-soft); }
+
+    .signature {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+    }
+    .compare-cell { padding: 14px 18px; }
+    .compare-cell.knx { background: var(--ink); color: var(--cream); }
+    .compare-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .compare-cell.knx .compare-label { color: rgba(246, 241, 231, 0.55); }
+    .compare-text {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .compare-cell.knx .compare-text { color: var(--cream); }
+
+    .prod-card {
+      background: var(--paper);
+      border: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .prod-card-img {
+      background: #FFF;
+      padding: 14px;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .prod-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .prod-card-body {
+      padding: 12px 14px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-mark {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .prod-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 1.05;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      margin-top: 3px;
+    }
+    .prod-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 8.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    .prod-desc {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--charcoal);
+      margin-top: 6px;
+    }
+
+    .knx-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--cream);
+    }
+
+    .project-line {
+      border-top: 1px solid var(--line);
+      padding: 13px 0;
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .project-line:last-child { border-bottom: 1px solid var(--line); }
+    .project-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .project-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .project-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pdf-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 50;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 14px 22px;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(20, 32, 47, 0.3);
+    }
+
+    .folio {
+      font-family: 'Inter', sans-serif;
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .step-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 38px;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .finish-swatch {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      text-align: center;
+    }
+    .finish-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+    }
+
+    .stat-bigblock {
+      padding: 18px 16px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+  </style>
+</head>
+<body>
+
+<button onclick="window.print()" class="pdf-btn no-print">Descargar PDF</button>
+
+
+<!-- ============================== PÁGINA 1 — COVER ============================== -->
+<section class="page page-ink" style="padding: 0;">
+  <img
+    src="assets/cached/b976fdcd74.jpg"
+    onerror="this.onerror=null; this.src='assets/cached/heathrow-atrium.jpg';"
+    alt="Lobby de hotel de lujo"
+    class="absolute inset-0 w-full h-full object-cover"
+    style="filter: contrast(1.05) saturate(0.9) brightness(0.85);">
+  <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(19,29,44,0.55) 0%, rgba(19,29,44,0.15) 32%, rgba(19,29,44,0.10) 62%, rgba(19,29,44,0.85) 100%);"></div>
+
+  <div class="relative flex flex-col h-full p-12">
+    <div class="flex justify-between items-center">
+      <img src="assets/dirasmart-logo.png" alt="DiraSmart" class="h-7" style="filter: brightness(0) invert(1);">
+      <div class="eyebrow eyebrow-ink">Edición 2026 · Panamá</div>
+    </div>
+
+    <div class="mt-auto">
+      <div class="eyebrow eyebrow-ink mb-4" style="opacity: 0.85;">— Catálogo & Folleto Comercial · Vol. I</div>
+      <h1 class="display text-cream font-light leading-[0.95]" style="font-size: 84px; letter-spacing: -0.025em;">
+        Operación unificada.<br>
+        Procesamiento local.<br>
+        <span class="ital" style="font-weight: 300;">Protocolos abiertos.</span>
+      </h1>
+      <div class="rule mt-7 pt-4 grid grid-cols-4 gap-4" style="border-color: rgba(246,241,231,0.3);">
+        <div>
+          <div class="display text-cream text-[24px] leading-none font-light">BMS</div>
+          <div class="text-[8.5px] mt-2" style="color: rgba(246,241,231,0.65); letter-spacing: 0.18em; text-transform: uppercase;">Supervisión central</div>
+        </div>
+        <div>
+          <div class="display text-cream text-[24px] leading-none font-light">KNX</div>
+          <div class="text-[8.5px] mt-2" style="color: rgba(246,241,231,0.65); letter-spacing: 0.18em; text-transform: uppercase;">Automatización</div>
+        </div>
+        <div>
+          <div class="display text-cream text-[24px] leading-none font-light">DALI</div>
+          <div class="text-[8.5px] mt-2" style="color: rgba(246,241,231,0.65); letter-spacing: 0.18em; text-transform: uppercase;">Iluminación</div>
+        </div>
+        <div>
+          <div class="display text-cream text-[24px] leading-none font-light">BACnet</div>
+          <div class="text-[8.5px] mt-2" style="color: rgba(246,241,231,0.65); letter-spacing: 0.18em; text-transform: uppercase;">HVAC y equipos</div>
+        </div>
+      </div>
+      <div class="rule mt-5 pt-4 flex justify-between items-end" style="border-color: rgba(246,241,231,0.3);">
+        <div class="signature text-[12px]" style="color: rgba(246,241,231,0.75);">DiraSmart — BMS, KNX, DALI y BACnet integrados, para hoteles, oficinas, retail y edificios.</div>
+        <div class="folio" style="color: rgba(246,241,231,0.6);">I · de · X</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================== PÁGINA 2 — MANIFIESTO ============================== -->
+<section class="page">
+  <header class="flex items-center justify-between px-12 pt-8 pb-2">
+    <img src="assets/dirasmart-logo-grey.png" alt="DiraSmart" class="h-6">
+    <div class="folio">Manifiesto · 02</div>
+  </header>
+
+  <div class="px-12 mt-6 grid grid-cols-12 gap-8 flex-1 items-start">
+    <div class="col-span-5">
+      <div class="numeral">01</div>
+      <div class="eyebrow mt-3">Protocolos abiertos · una operación</div>
+      <div class="mt-5 overflow-hidden" style="border: 1px solid var(--line);">
+        <img
+          src="assets/cached/heathrow-atrium.jpg"
+          alt="Atrio interior de Heathrow Terminal 5"
+          class="w-full h-[3.4in] object-cover"
+          style="filter: contrast(1.03) saturate(0.88);">
+      </div>
+      <div class="signature text-[9.5px] text-muted mt-2 mb-3">Atrio interior, Heathrow Terminal 5 — más de 120,000 luminarias bajo KNX y DALI.</div>
+
+      <!-- Pull-quote block -->
+      <div class="mt-3 bg-ink p-5" style="color: var(--cream);">
+        <div class="display ital text-[18px] leading-[1.18] font-light">
+          "El edificio funciona <span style="color: var(--cream);">solo,</span> y solo se nota cuando deja de molestar."
+        </div>
+        <div class="mt-3 text-[8.5px]" style="color: rgba(246,241,231,0.6); letter-spacing: 0.22em; text-transform: uppercase;">
+          — Operaciones · Hotel 5★ Panamá
+        </div>
+      </div>
+
+      <!-- Sectores donde operamos -->
+      <div class="mt-4 pt-4 rule-thick">
+        <div class="eyebrow mb-3">Operamos en</div>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px] display font-medium text-ink">
+          <div>Hoteles 5★ y resorts</div>
+          <div>Oficinas corporativas</div>
+          <div>Retail premium</div>
+          <div>Centros comerciales</div>
+          <div>Clínicas y hospitales</div>
+          <div>Universidades</div>
+          <div>Museos e instituciones</div>
+          <div>Edificios residenciales</div>
+        </div>
+      </div>
+
+      <!-- Credenciales mini-strip -->
+      <div class="mt-4 pt-4 rule-light grid grid-cols-2 gap-3 text-[9px]">
+        <div>
+          <div class="eyebrow mb-1">Certificación</div>
+          <div class="text-charcoal leading-snug">KNX Partner certificado en Panamá — diseño con ETS oficial.</div>
+        </div>
+        <div>
+          <div class="eyebrow mb-1">Integración</div>
+          <div class="text-charcoal leading-snug">Especialistas BMS · BACnet · DALI · Modbus para sector comercial.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-span-7">
+      <h2 class="display text-[34px] leading-[1.05] font-light text-ink tracking-[-0.015em]">
+        El control completo no se opera sobre un sistema cerrado. <span class="ital">Se opera sobre protocolos abiertos.</span>
+      </h2>
+      <p class="mt-5 text-[12px] leading-[1.7] text-charcoal/85" style="text-wrap: pretty;">
+        <strong class="text-ink font-semibold">BMS</strong> supervisa todo desde una sola pantalla. <strong class="text-ink font-semibold">KNX</strong> (ISO/IEC 14543) automatiza espacios con 500+ marcas compatibles. <strong class="text-ink font-semibold">DALI</strong> (IEC 62386) controla cada luminaria individualmente. <strong class="text-ink font-semibold">BACnet</strong> (ISO 16484-5) integra HVAC y equipos sin importar el fabricante.
+      </p>
+      <p class="mt-3 text-[12px] leading-[1.7] text-charcoal/85">
+        Protocolos abiertos, certificados por ISO/IEC, operando como <strong class="text-ink font-semibold">un solo sistema</strong>. Sin nube propietaria, sin punto único de falla, sin atadura a una marca. La arquitectura que operan aeropuertos, hoteles cinco estrellas, museos y torres corporativas en todo el mundo.
+      </p>
+
+      <div class="rule mt-7 pt-5">
+        <div class="grid grid-cols-3 gap-5">
+          <div>
+            <div class="display text-[22px] leading-[1.1] font-light text-ink">Control total.</div>
+            <p class="text-[10px] mt-2 text-muted leading-snug">Iluminación, clima, accesos y energía orquestados desde un único panel y app.</p>
+          </div>
+          <div>
+            <div class="display text-[22px] leading-[1.1] font-light text-ink">Sin nube.</div>
+            <p class="text-[10px] mt-2 text-muted leading-snug">Procesamiento local. Si se cae internet, todo sigue funcionando con normalidad.</p>
+          </div>
+          <div>
+            <div class="display text-[22px] leading-[1.1] font-light text-ink">Sin obsolescencia.</div>
+            <p class="text-[10px] mt-2 text-muted leading-snug">Norma abierta desde 1990. 500+ marcas. Una inversión que perdura décadas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Big stats grid -->
+      <div class="grid grid-cols-3 gap-3 mt-6">
+        <div class="stat-bigblock">
+          <div class="eyebrow mb-2">Ahorro energía</div>
+          <div class="display text-[32px] font-light text-ink leading-none">−30<span class="text-[20px] text-muted">%</span></div>
+          <p class="text-[9.5px] text-muted mt-2 leading-snug">consumo eléctrico promedio en hoteles con KNX vs. instalaciones convencionales.</p>
+        </div>
+        <div class="stat-bigblock">
+          <div class="eyebrow mb-2">Vida útil</div>
+          <div class="display text-[32px] font-light text-ink leading-none">30<span class="text-[20px] text-muted">+</span></div>
+          <p class="text-[9.5px] text-muted mt-2 leading-snug">años de vida útil. Sistemas residenciales: 3–5 años.</p>
+        </div>
+        <div class="stat-bigblock">
+          <div class="eyebrow mb-2">Capacidad</div>
+          <div class="display text-[32px] font-light text-ink leading-none">57k</div>
+          <p class="text-[9.5px] text-muted mt-2 leading-snug">dispositivos por red. Diseñado desde el inicio para escala comercial.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-12 mt-auto pb-6 flex justify-between items-center">
+    <span class="folio">DiraSmart · Manifiesto</span>
+    <span class="signature text-[9.5px]">— II —</span>
+  </div>
+</section>
+
+
+<!-- ============================== PÁGINA 3 — DIFERENCIACIÓN ============================== -->
+<section class="page page-deep">
+  <header class="flex items-center justify-between px-12 pt-8 pb-2">
+    <img src="assets/dirasmart-logo-grey.png" alt="DiraSmart" class="h-6">
+    <div class="folio">Diferenciación · 03</div>
+  </header>
+
+  <div class="px-12 mt-6 flex-1 flex flex-col justify-between">
+    <div class="grid grid-cols-12 gap-8 items-end pb-3">
+      <div class="col-span-3">
+        <div class="numeral">02</div>
+        <div class="eyebrow mt-3">Estándares abiertos · vs · sistemas propietarios</div>
+      </div>
+      <div class="col-span-9">
+        <h2 class="display text-[28px] leading-[1.08] font-light text-ink tracking-[-0.01em]">
+          Los sistemas se ven parecidos en el papel. <span class="ital text-muted">Hasta que el fabricante cambia las reglas.</span>
+        </h2>
+        <p class="text-[10.5px] text-muted mt-2 leading-relaxed max-w-[5.5in]">
+          Diferencias reales entre los protocolos abiertos que integramos — BMS, KNX, DALI, BACnet — y los sistemas residenciales o propietarios habituales en el mercado.
+        </p>
+      </div>
+    </div>
+
+    <!-- Column headers -->
+    <div class="grid grid-cols-2 mt-2">
+      <div class="px-5 py-3 text-center" style="background: var(--cream-deep); border: 1px solid var(--line); border-bottom: none;">
+        <div class="eyebrow" style="color: var(--muted);">— Otros sistemas —</div>
+        <div class="display text-[15px] font-medium text-ink mt-1">Sistemas propietarios</div>
+      </div>
+      <div class="px-5 py-3 text-center bg-ink" style="color: var(--cream); border: 1px solid var(--ink); border-bottom: none;">
+        <div class="eyebrow eyebrow-ink" style="color: rgba(246,241,231,0.65);">— DiraSmart —</div>
+        <div class="display text-[15px] font-medium mt-1" style="color: var(--cream);">Protocolos abiertos integrados</div>
+      </div>
+    </div>
+
+    <div class="rule-thick">
+      <div class="grid grid-cols-2">
+        <div class="compare-cell">
+          <div class="compare-label">Arquitectura del sistema</div>
+          <div class="compare-text">Un cerebro central. Si el controlador falla, todo el edificio cae.</div>
+        </div>
+        <div class="compare-cell knx">
+          <div class="compare-label">Arquitectura del sistema</div>
+          <div class="compare-text">Descentralizado. Cada dispositivo es autónomo y el BMS supervisa — sin punto único de falla.</div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          <div class="compare-label">Si el fabricante quiebra</div>
+          <div class="compare-text">Queda sin soporte ni repuestos.</div>
+        </div>
+        <div class="compare-cell knx">
+          <div class="compare-label">Si el fabricante quiebra</div>
+          <div class="compare-text">Cientos de fabricantes certificados siguen siendo compatibles.</div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          <div class="compare-label">Al ampliar en 10 años</div>
+          <div class="compare-text">Se reemplaza todo el sistema desde cero.</div>
+        </div>
+        <div class="compare-cell knx">
+          <div class="compare-label">Al ampliar en 10 años</div>
+          <div class="compare-text">Se agregan módulos sobre lo existente. Sin reemplazar.</div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          <div class="compare-label">Estándar</div>
+          <div class="compare-text">Propietario de un solo proveedor.</div>
+        </div>
+        <div class="compare-cell knx">
+          <div class="compare-label">Estándar</div>
+          <div class="compare-text">ISO/IEC 14543 (KNX) · ISO 16484-5 (BACnet) · IEC 62386 (DALI).</div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          <div class="compare-label">Edificios donde se usa</div>
+          <div class="compare-text">Casas residenciales y oficinas pequeñas.</div>
+        </div>
+        <div class="compare-cell knx">
+          <div class="compare-label">Edificios donde se usa</div>
+          <div class="compare-text">Aeropuertos. Hoteles cinco estrellas. Museos.</div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          <div class="compare-label">Vida útil esperada</div>
+          <div class="compare-text">Atada al ciclo del fabricante.</div>
+        </div>
+        <div class="compare-cell knx">
+          <div class="compare-label">Vida útil esperada</div>
+          <div class="compare-text">Décadas. Estándar abierto desde 1990.</div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          <div class="compare-label">Datos del edificio</div>
+          <div class="compare-text">En servidores en la nube de terceros.</div>
+        </div>
+        <div class="compare-cell knx">
+          <div class="compare-label">Datos del edificio</div>
+          <div class="compare-text">Procesamiento local. Nunca sale del edificio.</div>
+        </div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">
+          <div class="compare-label">Integración HVAC + iluminación + accesos</div>
+          <div class="compare-text">Cada subsistema en su propia app. Sin supervisión común.</div>
+        </div>
+        <div class="compare-cell knx">
+          <div class="compare-label">Integración HVAC + iluminación + accesos</div>
+          <div class="compare-text">BMS supervisa todo · KNX automatiza · DALI ilumina · BACnet integra equipos.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pull-quote -->
+    <div class="rule-light mt-7 pt-5 grid grid-cols-12 gap-6 items-center">
+      <div class="col-span-7">
+        <div class="display ital text-[22px] leading-[1.18] text-ink">
+          "Los sistemas propietarios tienen fecha de caducidad.<br>Los estándares ISO no."
+        </div>
+      </div>
+      <div class="col-span-5 text-right">
+        <div class="text-[10px] text-muted leading-relaxed">
+          Para hoteles, oficinas y edificios donde la operación 24/7 no es opcional, la única apuesta segura son los estándares abiertos que ya operan los aeropuertos y torres premium del mundo.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-12 mt-auto pb-6 flex justify-between items-center">
+    <span class="folio">DiraSmart · Diferenciación</span>
+    <span class="signature text-[9.5px]">— III —</span>
+  </div>
+</section>
+
+
+<!-- ============================== PÁGINA 4 — CATÁLOGO I: PANTALLAS TÁCTILES ============================== -->
+<section class="page">
+  <header class="flex items-center justify-between px-12 pt-8 pb-2">
+    <img src="assets/dirasmart-logo-grey.png" alt="DiraSmart" class="h-6">
+    <div class="folio">Catálogo I · 04</div>
+  </header>
+
+  <div class="px-12 mt-6 flex-1 flex flex-col justify-between">
+    <div class="grid grid-cols-12 gap-8 items-end pb-4">
+      <div class="col-span-3">
+        <div class="numeral">03</div>
+        <div class="eyebrow mt-3">Catálogo · Pantallas</div>
+      </div>
+      <div class="col-span-9">
+        <h2 class="display text-[26px] leading-[1.08] font-light text-ink tracking-[-0.01em]">
+          Una superficie. <span class="ital text-muted">Diez interruptores, un termostato y la app del hotel — todo dentro.</span>
+        </h2>
+      </div>
+    </div>
+
+    <!-- Lifestyle hero -->
+    <div class="mb-4 grid grid-cols-3 gap-3" style="height: 2.6in;">
+      <div class="col-span-2 overflow-hidden flex items-center justify-center" style="border: 1px solid var(--line); background: #1a1a1a;">
+        <img
+          src="assets/cached/861f9c28cd.jpg"
+          alt="Gira G1 instalada en pared con control de persianas"
+          class="w-full h-full object-cover">
+      </div>
+      <div class="bg-ink p-5 flex flex-col justify-between" style="color: var(--cream);">
+        <div>
+          <div class="eyebrow eyebrow-ink mb-2">Lifestyle</div>
+          <p class="display ital text-[15px] leading-[1.22]" style="color: var(--cream);">
+            "Una sola pantalla<br>controla la habitación<br>completa."
+          </p>
+        </div>
+        <div>
+          <div class="rule pt-3" style="border-color: rgba(246,241,231,0.2);">
+            <div class="text-[9px]" style="color: rgba(246,241,231,0.6); letter-spacing: 0.18em; text-transform: uppercase;">Gira G1 · 7" capacitivo</div>
+            <p class="text-[10px] mt-2" style="color: rgba(246,241,231,0.85); line-height: 1.4;">
+              Reemplaza interruptores múltiples por una superficie continua, configurable por habitación.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 product cards -->
+    <div class="grid grid-cols-3 gap-3">
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 2.2in;">
+          <img src="assets/cached/d852cccf11.jpg" alt="Gira G1 blanco">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Gira</div>
+          <div class="prod-name">G1 · Blanco puro</div>
+          <div class="prod-meta">7" capacitivo · Cristal</div>
+          <p class="prod-desc">Multi-touch capacitivo. Escenas, iluminación, clima y persianas. Manufactura alemana.</p>
+          <div class="mt-auto pt-2 flex gap-1.5 flex-wrap">
+            <span class="knx-tag">KNX</span>
+            <span class="knx-tag">IP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 2.2in; background: #f8f8f8;">
+          <img src="assets/cached/4f54fadb35.jpg" alt="Gira G1 negro termostato">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Gira</div>
+          <div class="prod-name">G1 · Negro · Clima</div>
+          <div class="prod-meta">Antirreflejo · Termostato</div>
+          <p class="prod-desc">Acabado oscuro para suites premium y oficinas ejecutivas. Termostato integrado.</p>
+          <div class="mt-auto pt-2 flex gap-1.5 flex-wrap">
+            <span class="knx-tag">KNX</span>
+            <span class="knx-tag">Clima</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 2.2in;">
+          <img src="assets/cached/d92e937be2.jpg" alt="Gira G1 video-portero">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Gira</div>
+          <div class="prod-name">G1 · Video-portero</div>
+          <div class="prod-meta">Comunicación TKS</div>
+          <p class="prod-desc">Una pantalla en lobby reemplaza intercomunicador y panel de control. Videollamada con visitantes.</p>
+          <div class="mt-auto pt-2 flex gap-1.5 flex-wrap">
+            <span class="knx-tag">KNX</span>
+            <span class="knx-tag">TKS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Functional capabilities strip -->
+    <div class="mt-5 bg-cream-deep p-5" style="border: 1px solid var(--line);">
+      <div class="grid grid-cols-12 gap-5 items-center">
+        <div class="col-span-3">
+          <div class="eyebrow mb-1">Funciones de la plataforma G1</div>
+          <div class="display text-[18px] leading-tight font-light text-ink">Una pantalla. <span class="ital text-muted">Trece funciones.</span></div>
+        </div>
+        <div class="col-span-9 grid grid-cols-4 gap-x-4 gap-y-2 text-[10px]">
+          <div class="text-charcoal">· Iluminación</div>
+          <div class="text-charcoal">· Climatización</div>
+          <div class="text-charcoal">· Persianas y toldos</div>
+          <div class="text-charcoal">· Escenas configurables</div>
+          <div class="text-charcoal">· Audio multi-room</div>
+          <div class="text-charcoal">· Video-portero</div>
+          <div class="text-charcoal">· Cámaras de seguridad</div>
+          <div class="text-charcoal">· Alarmas y sensores</div>
+          <div class="text-charcoal">· Reportes de consumo</div>
+          <div class="text-charcoal">· Control horario</div>
+          <div class="text-charcoal">· Detección de presencia</div>
+          <div class="text-charcoal">· Integración hotel PMS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-12 pb-6 pt-3 flex justify-between items-center">
+    <span class="folio">DiraSmart · Catálogo Pantallas · Gira G1 + Basalte Lena</span>
+    <span class="signature text-[9.5px]">— IV —</span>
+  </div>
+</section>
+
+
+<!-- ============================== PÁGINA 5 — CATÁLOGO II: BOTONERAS ============================== -->
+<section class="page page-paper">
+  <header class="flex items-center justify-between px-12 pt-8 pb-2">
+    <img src="assets/dirasmart-logo-grey.png" alt="DiraSmart" class="h-6">
+    <div class="folio">Catálogo II · 05</div>
+  </header>
+
+  <div class="px-12 mt-6 flex-1 flex flex-col justify-between">
+    <div class="grid grid-cols-12 gap-8 items-end pb-4">
+      <div class="col-span-3">
+        <div class="numeral">04</div>
+        <div class="eyebrow mt-3">Catálogo · Botoneras</div>
+      </div>
+      <div class="col-span-9">
+        <h2 class="display text-[26px] leading-[1.08] font-light text-ink tracking-[-0.01em]">
+          Bronce, cobre, latón, vidrio gunpowder. <span class="ital text-muted">Hechas a mano en Bélgica y Alemania.</span>
+        </h2>
+      </div>
+    </div>
+
+    <!-- Installation hero -->
+    <div class="mb-4 grid grid-cols-3 gap-3" style="height: 1.4in;">
+      <div class="col-span-2 overflow-hidden" style="border: 1px solid var(--line);">
+        <img
+          src="assets/cached/13f94e524b.jpg"
+          alt="Lithoss Select Bronze Antique sobre vidrio"
+          class="w-full h-full object-cover"
+          style="filter: contrast(1.04) saturate(0.95);">
+      </div>
+      <div class="bg-ink p-5 flex flex-col justify-between" style="color: var(--cream);">
+        <div class="eyebrow eyebrow-ink">Villa S · Instalación</div>
+        <div>
+          <p class="display ital text-[14px] leading-[1.22]" style="color: var(--cream);">
+            Joya arquitectónica<br>que se patina con<br>el tiempo.
+          </p>
+          <div class="mt-2 text-[8.5px]" style="color: rgba(246,241,231,0.6); letter-spacing: 0.18em; text-transform: uppercase;">Lithoss Select · Bronze Antique</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 product cards -->
+    <div class="grid grid-cols-3 gap-3">
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 1.35in;">
+          <img src="assets/cached/c5351a57ad.jpg" alt="Lithoss Select Bronze Antique">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Lithoss</div>
+          <div class="prod-name">Select · Bronze Antique</div>
+          <div class="prod-meta">Bronce real · Bélgica</div>
+          <p class="prod-desc">Bronce envejecido artesanalmente. Se patina con los años — más bonito con el uso.</p>
+          <div class="mt-auto pt-2"><span class="knx-tag">KNX</span></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 1.35in;">
+          <img src="assets/cached/3eaf82ca42.jpg" alt="Lithoss Select Copper">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Lithoss</div>
+          <div class="prod-name">Select · Copper</div>
+          <div class="prod-meta">Cobre puro · Bélgica</div>
+          <p class="prod-desc">Cobre satinado en tono cálido. Acento de calor sin estridencia para suites y salones.</p>
+          <div class="mt-auto pt-2"><span class="knx-tag">KNX</span></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 1.35in;">
+          <img src="assets/cached/d044a9ef2c.jpg" alt="Lithoss Select Brushed Brass">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Lithoss</div>
+          <div class="prod-name">Select · Brushed Brass</div>
+          <div class="prod-meta">Latón cepillado · Bélgica</div>
+          <p class="prod-desc">Latón con cepillado direccional. Para corporativo premium y restaurantes de fine dining.</p>
+          <div class="mt-auto pt-2"><span class="knx-tag">KNX</span></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 1.35in;">
+          <img src="assets/cached/8ab725a194.jpg" alt="Lithoss Select Gunpowder Black">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Lithoss</div>
+          <div class="prod-name">Select · Gunpowder Black</div>
+          <div class="prod-meta">Acero negro · Bélgica</div>
+          <p class="prod-desc">Negro mineral profundo. Arquitectura contemporánea y dark interiors.</p>
+          <div class="mt-auto pt-2"><span class="knx-tag">KNX</span></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 1.35in;">
+          <img src="assets/cached/cbdf20b090.jpg" alt="Lithoss Select Matt White">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Lithoss</div>
+          <div class="prod-name">Select · Matt White</div>
+          <div class="prod-meta">Blanco mate · Bélgica</div>
+          <p class="prod-desc">Blanco mate sin reflejos. Discreción absoluta sobre paredes claras.</p>
+          <div class="mt-auto pt-2"><span class="knx-tag">KNX</span></div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 1.35in;">
+          <img src="assets/cached/8a6c12ba7e.jpg" alt="Gira Pushbutton 4">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Gira</div>
+          <div class="prod-name">Pushbutton 4</div>
+          <div class="prod-meta">Acero inox. · Alemania</div>
+          <p class="prod-desc">Sensores de temperatura y humedad integrados. LEDs nocturnos en colores configurables.</p>
+          <div class="mt-auto pt-2"><span class="knx-tag">KNX</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Acabados + Personalización -->
+    <div class="mt-4 bg-cream-deep p-4" style="border: 1px solid var(--line);">
+      <div class="grid grid-cols-12 gap-4 items-center">
+        <div class="col-span-3">
+          <div class="eyebrow mb-1">Acabados</div>
+          <div class="display text-[14px] leading-tight font-light text-ink">+12 finishes <span class="ital text-muted">por modelo.</span></div>
+        </div>
+        <div class="col-span-5 grid grid-cols-8 gap-1.5">
+          <div class="finish-swatch"><div class="finish-circle" style="background: #6b3e1f;"></div><div class="text-muted text-[6.5px] uppercase tracking-widest mt-0.5">Bronze</div></div>
+          <div class="finish-swatch"><div class="finish-circle" style="background: #b87a4f;"></div><div class="text-muted text-[6.5px] uppercase tracking-widest mt-0.5">Copper</div></div>
+          <div class="finish-swatch"><div class="finish-circle" style="background: #b3a36a;"></div><div class="text-muted text-[6.5px] uppercase tracking-widest mt-0.5">Brass</div></div>
+          <div class="finish-swatch"><div class="finish-circle" style="background: #2a2a2a;"></div><div class="text-muted text-[6.5px] uppercase tracking-widest mt-0.5">Gunpowder</div></div>
+          <div class="finish-swatch"><div class="finish-circle" style="background: #c8c8c8;"></div><div class="text-muted text-[6.5px] uppercase tracking-widest mt-0.5">Nickel</div></div>
+          <div class="finish-swatch"><div class="finish-circle" style="background: #e8e2d4;"></div><div class="text-muted text-[6.5px] uppercase tracking-widest mt-0.5">Matt White</div></div>
+          <div class="finish-swatch"><div class="finish-circle" style="background: #4a4540;"></div><div class="text-muted text-[6.5px] uppercase tracking-widest mt-0.5">Fer Forgé</div></div>
+          <div class="finish-swatch"><div class="finish-circle" style="background: #8a6b5a;"></div><div class="text-muted text-[6.5px] uppercase tracking-widest mt-0.5">Gunmetal</div></div>
+        </div>
+        <div class="col-span-4 bg-ink p-3" style="color: var(--cream);">
+          <div class="eyebrow eyebrow-ink mb-1">Personalización a medida</div>
+          <p class="text-[9.5px] leading-snug" style="color: rgba(246,241,231,0.88);">
+            Más de 500 marcas compatibles KNX, y para proyectos exclusivos: <strong style="color: var(--cream);">acabados, materiales, grabado de logo y diseño custom</strong> directo desde fábrica.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-12 pb-6 pt-3 flex justify-between items-center">
+    <span class="folio">DiraSmart · Botoneras · Lithoss + Gira</span>
+    <span class="signature text-[9.5px]">— V —</span>
+  </div>
+</section>
+
+
+<!-- ============================== PÁGINA 6 — CATÁLOGO III: SENSORES Y CLIMA ============================== -->
+<section class="page">
+  <header class="flex items-center justify-between px-12 pt-8 pb-2">
+    <img src="assets/dirasmart-logo-grey.png" alt="DiraSmart" class="h-6">
+    <div class="folio">Catálogo III · 06</div>
+  </header>
+
+  <div class="px-12 mt-6 flex-1 flex flex-col justify-between">
+    <div class="grid grid-cols-12 gap-8 items-end pb-4">
+      <div class="col-span-3">
+        <div class="numeral">05</div>
+        <div class="eyebrow mt-3">Sensores · Clima</div>
+      </div>
+      <div class="col-span-9">
+        <h2 class="display text-[26px] leading-[1.08] font-light text-ink tracking-[-0.01em]">
+          Lo que el huésped no ve. <span class="ital text-muted">Lo que hace que todo funcione solo.</span>
+        </h2>
+      </div>
+    </div>
+
+    <!-- Bertozolli installation hero -->
+    <div class="mb-4 grid grid-cols-3 gap-3" style="height: 2in;">
+      <div class="col-span-1 bg-ink p-4 flex flex-col justify-between" style="color: var(--cream);">
+        <div class="eyebrow eyebrow-ink">Bertozolli · Residencial</div>
+        <div>
+          <p class="display ital text-[12px] leading-[1.25]" style="color: var(--cream);">
+            "Refined sense of quality, simplicity, and authenticity."
+          </p>
+          <div class="mt-2 text-[8px]" style="color: rgba(246,241,231,0.6); letter-spacing: 0.18em; text-transform: uppercase;">Cockpit · Brushed Nickel</div>
+        </div>
+      </div>
+      <div class="col-span-2 overflow-hidden" style="border: 1px solid var(--line);">
+        <img
+          src="assets/cached/d3ab5a97bd.jpg"
+          alt="Lithoss Cockpit en residencia Bertozolli"
+          class="w-full h-full object-cover"
+          style="filter: contrast(1.03);">
+      </div>
+    </div>
+
+    <!-- 4 sensor product cards -->
+    <div class="grid grid-cols-4 gap-3">
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 1.6in;">
+          <img src="assets/cached/eaaa7d4c49.jpg" alt="Detector presencia Mini">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Gira</div>
+          <div class="prod-name">Presencia · Mini</div>
+          <div class="prod-meta">Detector techo</div>
+          <p class="prod-desc">Apaga luces y clima en zonas vacías. Discreto, embebido en techo.</p>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 1.6in;">
+          <img src="assets/cached/c2caf1941a.jpg" alt="Detector presencia avanzado">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Gira</div>
+          <div class="prod-name">Presencia · Pro</div>
+          <div class="prod-meta">Multi-zona · DALI</div>
+          <p class="prod-desc">Detección con regulación lumínica DALI. Para oficinas y áreas comunes.</p>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 1.6in;">
+          <img src="assets/cached/e35c54cfec.jpg" alt="Regulador continuo">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Gira</div>
+          <div class="prod-name">Regulador Continuo</div>
+          <div class="prod-meta">Termostato habitación</div>
+          <p class="prod-desc">Control de clima individual con set-points programables por habitación.</p>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-card-img" style="height: 1.6in;">
+          <img src="assets/cached/fff00c25f8.jpg" alt="Regulador objeto">
+        </div>
+        <div class="prod-card-body">
+          <div class="brand-mark">Gira</div>
+          <div class="prod-name">Regulador Objeto</div>
+          <div class="prod-meta">FCU · Hospitalidad</div>
+          <p class="prod-desc">Diseñado para fan-coils en hoteles y oficinas con detección de ventana.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BMS protocols section -->
+    <div class="bg-ink mt-5 px-7 py-6 grid grid-cols-12 gap-6" style="color: var(--cream);">
+      <div class="col-span-5">
+        <div class="eyebrow eyebrow-ink mb-2">Integración BMS</div>
+        <h3 class="display text-[22px] font-light leading-tight">
+          Conectamos cualquier <span class="ital">equipo comercial</span> existente.
+        </h3>
+        <p class="text-[10px] mt-3 leading-relaxed" style="color: rgba(246,241,231,0.8);">
+          Para hoteles con HVAC industrial, oficinas con UPS centralizados o edificios con fan-coils existentes — KNX se integra sin reemplazar.
+        </p>
+      </div>
+      <div class="col-span-7">
+        <div class="eyebrow eyebrow-ink mb-3" style="color: rgba(246,241,231,0.6);">Protocolos nativos</div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="knx-tag" style="background: rgba(246,241,231,0.08); border-color: rgba(246,241,231,0.25); color: var(--cream);">BACnet IP/MSTP</span>
+          <span class="knx-tag" style="background: rgba(246,241,231,0.08); border-color: rgba(246,241,231,0.25); color: var(--cream);">Modbus TCP/RTU</span>
+          <span class="knx-tag" style="background: rgba(246,241,231,0.08); border-color: rgba(246,241,231,0.25); color: var(--cream);">M-Bus</span>
+          <span class="knx-tag" style="background: rgba(246,241,231,0.08); border-color: rgba(246,241,231,0.25); color: var(--cream);">SNMP</span>
+          <span class="knx-tag" style="background: rgba(246,241,231,0.08); border-color: rgba(246,241,231,0.25); color: var(--cream);">DALI</span>
+          <span class="knx-tag" style="background: rgba(246,241,231,0.08); border-color: rgba(246,241,231,0.25); color: var(--cream);">DMX</span>
+          <span class="knx-tag" style="background: rgba(246,241,231,0.08); border-color: rgba(246,241,231,0.25); color: var(--cream);">RS-485</span>
+          <span class="knx-tag" style="background: rgba(246,241,231,0.08); border-color: rgba(246,241,231,0.25); color: var(--cream);">IP / TCP</span>
+        </div>
+        <div class="rule pt-3 grid grid-cols-3 gap-3" style="border-color: rgba(246,241,231,0.2);">
+          <div>
+            <div class="text-[9px]" style="color: rgba(246,241,231,0.6); letter-spacing: 0.18em; text-transform: uppercase;">HVAC</div>
+            <div class="text-[10.5px] mt-1" style="color: var(--cream);">Carrier · Daikin · Trane · LG</div>
+          </div>
+          <div>
+            <div class="text-[9px]" style="color: rgba(246,241,231,0.6); letter-spacing: 0.18em; text-transform: uppercase;">Energía</div>
+            <div class="text-[10.5px] mt-1" style="color: var(--cream);">Schneider · ABB · Siemens</div>
+          </div>
+          <div>
+            <div class="text-[9px]" style="color: rgba(246,241,231,0.6); letter-spacing: 0.18em; text-transform: uppercase;">Accesos</div>
+            <div class="text-[10.5px] mt-1" style="color: var(--cream);">HID · Salto · Dormakaba</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-12 pb-6 pt-3 flex justify-between items-center">
+    <span class="folio">DiraSmart · Sensores y Clima</span>
+    <span class="signature text-[9.5px]">— VI —</span>
+  </div>
+</section>
+
+
+<!-- ============================== PÁGINA 7 — DALI · ILUMINACIÓN PROFESIONAL ============================== -->
+<section class="page page-paper">
+  <header class="flex items-center justify-between px-12 pt-8 pb-2">
+    <img src="assets/dirasmart-logo-grey.png" alt="DiraSmart" class="h-6">
+    <div class="folio">DALI · Iluminación profesional · 07</div>
+  </header>
+
+  <div class="px-12 mt-6 flex-1 flex flex-col justify-between">
+    <div class="grid grid-cols-12 gap-8 items-end pb-4">
+      <div class="col-span-3">
+        <div class="numeral">06</div>
+        <div class="eyebrow mt-3">DALI · Iluminación</div>
+      </div>
+      <div class="col-span-9">
+        <h2 class="display text-[28px] leading-[1.05] font-light text-ink tracking-[-0.01em]">
+          Iluminación con intención. <span class="ital text-muted">Cada luminaria, cada hora, cada espacio.</span>
+        </h2>
+        <p class="text-[10.5px] text-muted mt-2 leading-relaxed max-w-[5.5in]">
+          Donde la iluminación deja de ser un interruptor y se vuelve una capa más del diseño del espacio — bienestar, ahorro energético y atmósfera, todo afinado por software. Estándar abierto, integrable con KNX y el BMS del edificio.
+        </p>
+      </div>
+    </div>
+
+    <!-- DALI key stats / capabilities visual -->
+    <div class="mb-4 grid grid-cols-12 gap-3" style="height: 2.3in;">
+      <div class="col-span-5 bg-ink p-5 flex flex-col justify-between" style="color: var(--cream);">
+        <div>
+          <div class="eyebrow eyebrow-ink mb-2">Control individual</div>
+          <div class="display text-[20px] leading-[1.1] font-light">64 luminarias por bus, <span class="ital">cada una con dirección única.</span></div>
+        </div>
+        <div>
+          <p class="text-[10px]" style="color: rgba(246,241,231,0.85); line-height: 1.5;">
+            Sin matrices complejas, sin relés por circuito, sin recablear. Reagrupar luminarias es software, no electricista.
+          </p>
+          <div class="mt-3 display font-light text-[28px]" style="color: rgba(246,241,231,0.55); letter-spacing: 0.22em;">○ ◐ ● ◐ ○</div>
+        </div>
+      </div>
+      <div class="col-span-7 grid grid-cols-2 gap-3">
+        <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+          <div class="display text-[28px] font-light text-ink leading-none">−70<span class="text-[18px] text-muted">%</span></div>
+          <div class="eyebrow mt-2 mb-1">Ahorro energía</div>
+          <p class="text-[9.5px] text-muted leading-snug">Oficinas con DALI + sensores de presencia + harvesting de luz natural.</p>
+        </div>
+        <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+          <div class="display text-[28px] font-light text-ink leading-none">DT8</div>
+          <div class="eyebrow mt-2 mb-1">Tunable white</div>
+          <p class="text-[9.5px] text-muted leading-snug">Temperatura de color que sigue el ritmo circadiano humano.</p>
+        </div>
+        <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+          <div class="display text-[28px] font-light text-ink leading-none">∞</div>
+          <div class="eyebrow mt-2 mb-1">Escenas software</div>
+          <p class="text-[9.5px] text-muted leading-snug">Reasignar grupos y escenas sin tocar paredes ni cableado.</p>
+        </div>
+        <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+          <div class="display text-[28px] font-light text-ink leading-none">24/7</div>
+          <div class="eyebrow mt-2 mb-1">Reporte de fallas</div>
+          <p class="text-[9.5px] text-muted leading-snug">Cada driver informa estado, horas y errores. Mantenimiento predictivo.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 capabilities row -->
+    <div class="grid grid-cols-4 gap-3">
+      <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+        <div class="display text-[24px] font-light text-ink leading-none">01</div>
+        <div class="eyebrow mt-3 mb-2">Dimming digital</div>
+        <p class="text-[10px] text-charcoal leading-snug">
+          Curva logarítmica que el ojo humano percibe como perfectamente lineal. Sin parpadeos, sin escalones, sin ruido en drivers.
+        </p>
+      </div>
+      <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+        <div class="display text-[24px] font-light text-ink leading-none">02</div>
+        <div class="eyebrow mt-3 mb-2">Reporte bidireccional</div>
+        <p class="text-[10px] text-charcoal leading-snug">
+          Cada driver informa nivel actual, fallas de lámpara, horas de uso y temperatura. Mantenimiento antes de la falla, no después.
+        </p>
+      </div>
+      <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+        <div class="display text-[24px] font-light text-ink leading-none">03</div>
+        <div class="eyebrow mt-3 mb-2">Circadian lighting</div>
+        <p class="text-[10px] text-charcoal leading-snug">
+          Blanco frío y energizante en la mañana, cálido al final del día. Documentado: mejora productividad en oficinas y bienestar en hospitales.
+        </p>
+      </div>
+      <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+        <div class="display text-[24px] font-light text-ink leading-none">04</div>
+        <div class="eyebrow mt-3 mb-2">Integración KNX</div>
+        <p class="text-[10px] text-charcoal leading-snug">
+          Gateways KNX-DALI nativos. Cada escena KNX dispara cambios DALI con precisión de luminaria individual.
+        </p>
+      </div>
+    </div>
+
+    <!-- Sectors strip -->
+    <div class="bg-cream-deep mt-5 px-6 py-5 grid grid-cols-12 gap-5 items-center" style="border: 1px solid var(--line);">
+      <div class="col-span-4">
+        <div class="eyebrow mb-1">Donde brilla DALI</div>
+        <div class="display text-[16px] leading-tight font-light text-ink">Iluminación con <span class="ital text-muted">intención de diseño.</span></div>
+      </div>
+      <div class="col-span-8 grid grid-cols-4 gap-3 text-[9.5px]">
+        <div>
+          <div class="eyebrow mb-1">Oficinas</div>
+          <p class="text-charcoal leading-snug">Circadian · presencia · harvesting natural.</p>
+        </div>
+        <div>
+          <div class="eyebrow mb-1">Hoteles</div>
+          <p class="text-charcoal leading-snug">Escena por habitación, pasillo y lobby.</p>
+        </div>
+        <div>
+          <div class="eyebrow mb-1">Retail</div>
+          <p class="text-charcoal leading-snug">Producto a 3000K, pasillo a 4000K, vitrina a 2700K.</p>
+        </div>
+        <div>
+          <div class="eyebrow mb-1">Clínicas</div>
+          <p class="text-charcoal leading-snug">Pasillos adaptativos · quirófanos calibrados.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-12 pb-6 pt-3 flex justify-between items-center">
+    <span class="folio">DiraSmart · DALI · Iluminación profesional</span>
+    <span class="signature text-[9.5px]">— VII —</span>
+  </div>
+</section>
+
+
+<!-- ============================== PÁGINA 8 — BMS · SUPERVISIÓN CENTRAL ============================== -->
+<section class="page page-paper">
+  <header class="flex items-center justify-between px-12 pt-8 pb-2">
+    <img src="assets/dirasmart-logo-grey.png" alt="DiraSmart" class="h-6">
+    <div class="folio">BMS · Supervisión central · 08</div>
+  </header>
+
+  <div class="px-12 mt-6 flex-1 flex flex-col justify-between">
+    <div class="grid grid-cols-12 gap-8 items-end pb-4">
+      <div class="col-span-3">
+        <div class="numeral">07</div>
+        <div class="eyebrow mt-3">BMS · Supervisión</div>
+      </div>
+      <div class="col-span-9">
+        <h2 class="display text-[26px] leading-[1.08] font-light text-ink tracking-[-0.01em]">
+          Cerebro descentralizado en el edificio. <span class="ital text-muted">Dashboard central para la operación.</span>
+        </h2>
+        <p class="text-[10.5px] text-muted mt-2 leading-relaxed max-w-[5.5in]">
+          Mientras otros sistemas dependen de un único controlador central, KNX es descentralizado — cada dispositivo decide solo. DiraSmart suma una capa de supervisión BMS de nivel internacional para que el equipo de operaciones vea y controle todo desde un solo panel, sin sacrificar la robustez del sistema descentralizado.
+        </p>
+      </div>
+    </div>
+
+    <!-- Centralized vs Decentralized comparison -->
+    <div class="mb-5 grid grid-cols-2 gap-3" style="height: 2.3in;">
+      <div class="bg-ink p-5 flex flex-col justify-between" style="color: var(--cream);">
+        <div>
+          <div class="eyebrow eyebrow-ink mb-2">Otros sistemas</div>
+          <div class="display text-[20px] leading-tight font-light">Un cerebro central.</div>
+        </div>
+        <div>
+          <p class="text-[10.5px]" style="color: rgba(246,241,231,0.85); line-height: 1.5;">
+            Si el controlador central falla, todo el edificio cae. Para ampliar, se debe reemplazar. Si el fabricante quiebra, queda sin soporte.
+          </p>
+          <div class="mt-3 display font-light text-[28px]" style="color: rgba(246,241,231,0.4); letter-spacing: 0.18em;">●</div>
+        </div>
+      </div>
+      <div class="p-5 flex flex-col justify-between" style="background: var(--cream); border: 1px solid var(--line);">
+        <div>
+          <div class="eyebrow mb-2">KNX descentralizado</div>
+          <div class="display text-[20px] leading-tight font-light text-ink">Cien cerebros pequeños.</div>
+        </div>
+        <div>
+          <p class="text-[10.5px] text-charcoal" style="line-height: 1.5;">
+            Cada dispositivo es autónomo. Si uno falla, los demás siguen. Las ampliaciones se hacen sumando módulos. Cualquiera de 500+ marcas continúa la compatibilidad.
+          </p>
+          <div class="mt-3 display font-light text-[28px] text-ink" style="letter-spacing: 0.18em;">○ ○ ○ ○ ○</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 capability cards -->
+    <div class="grid grid-cols-3 gap-3">
+      <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+        <div class="display text-[24px] font-light text-ink leading-none">01</div>
+        <div class="eyebrow mt-3 mb-2">Dashboard único</div>
+        <p class="text-[10px] text-charcoal leading-snug">
+          Un edificio o un grupo de edificios desde una sola pantalla. Multi-sitio en tiempo real, personalizable a la marca del cliente.
+        </p>
+      </div>
+      <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+        <div class="display text-[24px] font-light text-ink leading-none">02</div>
+        <div class="eyebrow mt-3 mb-2">Alarmas tiempo real</div>
+        <p class="text-[10px] text-charcoal leading-snug">
+          Fugas, picos de consumo, fallas y accesos no autorizados. Escalado por severidad y notificación al operador correcto.
+        </p>
+      </div>
+      <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+        <div class="display text-[24px] font-light text-ink leading-none">03</div>
+        <div class="eyebrow mt-3 mb-2">Reportes y trends</div>
+        <p class="text-[10px] text-charcoal leading-snug">
+          Histórico de consumo, ocupación y mantenimiento por zona. Exportable a Excel o PDF para el equipo financiero.
+        </p>
+      </div>
+      <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+        <div class="display text-[24px] font-light text-ink leading-none">04</div>
+        <div class="eyebrow mt-3 mb-2">Integración PMS</div>
+        <p class="text-[10px] text-charcoal leading-snug">
+          Check-in: la habitación se enciende. Check-out: se apaga. Vacía: ahorro automático. Ocupada: confort estándar.
+        </p>
+      </div>
+      <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+        <div class="display text-[24px] font-light text-ink leading-none">05</div>
+        <div class="eyebrow mt-3 mb-2">Acceso remoto seguro</div>
+        <p class="text-[10px] text-charcoal leading-snug">
+          El director técnico controla múltiples edificios desde laptop o tablet. Conexión cifrada, roles y permisos por usuario.
+        </p>
+      </div>
+      <div class="bg-paper p-4" style="border: 1px solid var(--line);">
+        <div class="display text-[24px] font-light text-ink leading-none">06</div>
+        <div class="eyebrow mt-3 mb-2">HMI personalizado</div>
+        <p class="text-[10px] text-charcoal leading-snug">
+          Interfaz de operación con el logo, colores y mapas reales del edificio. Plantillas personalizables por sector.
+        </p>
+      </div>
+    </div>
+
+    <!-- Protocolos que supervisa el BMS -->
+    <div class="mt-5 rule-thick pt-3">
+      <div class="grid grid-cols-12 gap-5 items-start">
+        <div class="col-span-3">
+          <div class="eyebrow mb-2">Protocolos que supervisa el BMS</div>
+          <div class="display text-[15px] leading-tight font-light text-ink">Hablamos el idioma de <span class="ital text-muted">cualquier equipo certificado.</span></div>
+        </div>
+        <div class="col-span-9 grid grid-cols-6 gap-3 text-[9px]">
+          <div>
+            <div class="display font-medium text-[12px] text-ink">BACnet</div>
+            <div class="text-muted text-[8px] uppercase tracking-widest mt-0.5">ASHRAE · ISO 16484-5</div>
+            <p class="text-charcoal leading-snug mt-1">HVAC comercial, chillers, AHUs, equipos de campo.</p>
+          </div>
+          <div>
+            <div class="display font-medium text-[12px] text-ink">KNX</div>
+            <div class="text-muted text-[8px] uppercase tracking-widest mt-0.5">ISO/IEC 14543</div>
+            <p class="text-charcoal leading-snug mt-1">Iluminación, persianas, escenas, control de espacios.</p>
+          </div>
+          <div>
+            <div class="display font-medium text-[12px] text-ink">DALI</div>
+            <div class="text-muted text-[8px] uppercase tracking-widest mt-0.5">IEC 62386</div>
+            <p class="text-charcoal leading-snug mt-1">Iluminación profesional individual por luminaria.</p>
+          </div>
+          <div>
+            <div class="display font-medium text-[12px] text-ink">Modbus</div>
+            <div class="text-muted text-[8px] uppercase tracking-widest mt-0.5">RTU · TCP</div>
+            <p class="text-charcoal leading-snug mt-1">Medidores eléctricos, variadores, generadores, UPS.</p>
+          </div>
+          <div>
+            <div class="display font-medium text-[12px] text-ink">M-Bus</div>
+            <div class="text-muted text-[8px] uppercase tracking-widest mt-0.5">EN 13757</div>
+            <p class="text-charcoal leading-snug mt-1">Submetering de agua, gas, energía térmica por inquilino.</p>
+          </div>
+          <div>
+            <div class="display font-medium text-[12px] text-ink">SNMP</div>
+            <div class="text-muted text-[8px] uppercase tracking-widest mt-0.5">IETF · RFC 1157</div>
+            <p class="text-charcoal leading-snug mt-1">Equipos IT, switches, UPS, servidores de la sala técnica.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="bg-ink mt-5 px-7 py-5 grid grid-cols-12 gap-5 items-center" style="color: var(--cream);">
+      <div class="col-span-5">
+        <div class="eyebrow eyebrow-ink mb-1">Para grupos hoteleros · campus corporativos · centros comerciales</div>
+        <div class="display text-[18px] leading-tight font-light">Tantos puntos como necesites. <span class="ital">Una sola consola de operación.</span></div>
+      </div>
+      <div class="col-span-7 grid grid-cols-3 gap-4">
+        <div>
+          <div class="display text-[26px] leading-none font-light">50k<span class="text-[16px]" style="opacity: 0.5;">+</span></div>
+          <div class="text-[8.5px] mt-1" style="color: rgba(246,241,231,0.65); letter-spacing: 0.18em; text-transform: uppercase;">Puntos por servidor</div>
+        </div>
+        <div>
+          <div class="display text-[26px] leading-none font-light">∞</div>
+          <div class="text-[8.5px] mt-1" style="color: rgba(246,241,231,0.65); letter-spacing: 0.18em; text-transform: uppercase;">Edificios en red</div>
+        </div>
+        <div>
+          <div class="display text-[26px] leading-none font-light">24/7</div>
+          <div class="text-[8.5px] mt-1" style="color: rgba(246,241,231,0.65); letter-spacing: 0.18em; text-transform: uppercase;">Operación garantizada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-12 pb-6 pt-3 flex justify-between items-center">
+    <span class="folio">DiraSmart · BMS · Supervisión Central</span>
+    <span class="signature text-[9.5px]">— VIII —</span>
+  </div>
+</section>
+
+
+<!-- ============================== PÁGINA 8 — PROYECTOS ICÓNICOS ============================== -->
+<section class="page page-deep">
+  <header class="flex items-center justify-between px-12 pt-8 pb-2">
+    <img src="assets/dirasmart-logo-grey.png" alt="DiraSmart" class="h-6">
+    <div class="folio">Proyectos · 09</div>
+  </header>
+
+  <div class="px-12 mt-6 flex-1 flex flex-col justify-between">
+    <div class="grid grid-cols-12 gap-8 items-end pb-4">
+      <div class="col-span-3">
+        <div class="numeral">08</div>
+        <div class="eyebrow mt-3">KNX en el mundo</div>
+      </div>
+      <div class="col-span-9">
+        <h2 class="display text-[26px] leading-[1.08] font-light text-ink tracking-[-0.01em]">
+          Edificios que ya eligieron KNX. <span class="ital text-muted">Aeropuertos, hoteles cinco estrellas, instituciones icónicas.</span>
+        </h2>
+      </div>
+    </div>
+
+    <!-- Heathrow + side caption -->
+    <div class="mb-5 grid grid-cols-3 gap-3" style="height: 3.4in;">
+      <div class="col-span-2 overflow-hidden" style="border: 1px solid var(--line);">
+        <img
+          src="assets/cached/heathrow-passenger.jpg"
+          alt="Pasajeros en Heathrow Terminal 5"
+          class="w-full h-full object-cover"
+          style="filter: contrast(1.04) saturate(0.9);">
+      </div>
+      <div class="bg-ink p-5 flex flex-col justify-between" style="color: var(--cream);">
+        <div>
+          <div class="eyebrow eyebrow-ink mb-2">Heathrow Terminal 5</div>
+          <p class="display text-[18px] leading-[1.18] font-light" style="color: var(--cream);">
+            +120,000 luminarias bajo KNX.
+          </p>
+          <div class="rule mt-3 pt-3 space-y-2" style="border-color: rgba(246,241,231,0.2);">
+            <p class="text-[10px]" style="color: rgba(246,241,231,0.85); line-height: 1.5;">
+              2,900 interfaces · 800 paneles de control · sistema DALI más grande del mundo.
+            </p>
+            <p class="text-[10px]" style="color: rgba(246,241,231,0.85); line-height: 1.5;">
+              30M pasajeros al año pasan bajo iluminación que se gestiona desde una sola red KNX-DALI.
+            </p>
+          </div>
+        </div>
+        <div class="signature text-[9px]" style="color: rgba(246,241,231,0.55);">Diseño: Andromeda / Schneider Electric</div>
+      </div>
+    </div>
+
+    <!-- Projects organized by category -->
+    <div class="grid grid-cols-3 gap-6">
+
+      <!-- AEROPUERTOS -->
+      <div>
+        <div class="rule-ink pb-2">
+          <div class="eyebrow text-ink" style="color: var(--ink);">— Aeropuertos</div>
+        </div>
+        <div class="pt-3 space-y-3">
+          <div>
+            <div class="display font-medium text-[13.5px] text-ink leading-tight">Aeropuerto Intl. de Dubái</div>
+            <div class="text-[9px] text-muted mt-1 leading-snug">Concourse A · 580.000 m² · terminal A380 de Emirates</div>
+            <div class="eyebrow mt-1.5">Dubái · EAU</div>
+          </div>
+          <div class="rule-light pt-3">
+            <div class="display font-medium text-[13.5px] text-ink leading-tight">Heathrow Terminal 5</div>
+            <div class="text-[9px] text-muted mt-1 leading-snug">+120.000 luminarias · sistema DALI más grande del mundo</div>
+            <div class="eyebrow mt-1.5">Londres · UK</div>
+          </div>
+          <div class="rule-light pt-3">
+            <div class="display font-medium text-[13.5px] text-ink leading-tight">Daxing International Airport</div>
+            <div class="text-[9px] text-muted mt-1 leading-snug">Diseño Zaha Hadid · una de las mayores instalaciones KNX del mundo</div>
+            <div class="eyebrow mt-1.5">Beijing · China</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOTELES & RESORTS -->
+      <div>
+        <div class="rule-ink pb-2">
+          <div class="eyebrow text-ink" style="color: var(--ink);">— Hoteles & Resorts</div>
+        </div>
+        <div class="pt-3 space-y-3">
+          <div>
+            <div class="display font-medium text-[13.5px] text-ink leading-tight">Costa Navarino Resort</div>
+            <div class="text-[9px] text-muted mt-1 leading-snug">KNX Award · resort 5★ · una de las instalaciones KNX más grandes</div>
+            <div class="eyebrow mt-1.5">Peloponeso · Grecia</div>
+          </div>
+          <div class="rule-light pt-3">
+            <div class="display font-medium text-[13.5px] text-ink leading-tight">Hotel Marriott</div>
+            <div class="text-[9px] text-muted mt-1 leading-snug">120 habitaciones · 10 pisos · cadena Courtyard</div>
+            <div class="eyebrow mt-1.5">Banja Luka · Bosnia</div>
+          </div>
+          <div class="rule-light pt-3">
+            <div class="display font-medium text-[13.5px] text-ink leading-tight">Emaar Square North Tower</div>
+            <div class="text-[9px] text-muted mt-1 leading-snug">70.000 group addresses · hotel + residencial · grupo Emaar</div>
+            <div class="eyebrow mt-1.5">Estambul · Turquía</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDIFICIOS & COMERCIAL -->
+      <div>
+        <div class="rule-ink pb-2">
+          <div class="eyebrow text-ink" style="color: var(--ink);">— Edificios & Comercial</div>
+        </div>
+        <div class="pt-3 space-y-3">
+          <div>
+            <div class="display font-medium text-[13.5px] text-ink leading-tight">British Library</div>
+            <div class="text-[9px] text-muted mt-1 leading-snug">170M ítems · 14 pisos · biblioteca más grande del mundo</div>
+            <div class="eyebrow mt-1.5">Londres · UK</div>
+          </div>
+          <div class="rule-light pt-3">
+            <div class="display font-medium text-[13.5px] text-ink leading-tight">St George Wharf Tower</div>
+            <div class="text-[9px] text-muted mt-1 leading-snug">Torre 52 pisos · residencial-comercial · río Támesis</div>
+            <div class="eyebrow mt-1.5">Londres · UK</div>
+          </div>
+          <div class="rule-light pt-3">
+            <div class="display font-medium text-[13.5px] text-ink leading-tight">Princess Nourah University</div>
+            <div class="text-[9px] text-muted mt-1 leading-snug">32.000 dispositivos KNX · KNX Award · campus completo</div>
+            <div class="eyebrow mt-1.5">Riad · Arabia Saudita</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Closing strip with cifras -->
+    <div class="mt-5 bg-ink px-6 py-5 grid grid-cols-4 gap-5 items-center" style="color: var(--cream);">
+      <div>
+        <div class="display text-[28px] leading-none font-light">172</div>
+        <div class="eyebrow eyebrow-ink mt-1">Países</div>
+      </div>
+      <div>
+        <div class="display text-[28px] leading-none font-light">500<span class="text-[18px]" style="opacity: 0.6;">+</span></div>
+        <div class="eyebrow eyebrow-ink mt-1">Fabricantes</div>
+      </div>
+      <div>
+        <div class="display text-[28px] leading-none font-light">35</div>
+        <div class="eyebrow eyebrow-ink mt-1">Años de norma</div>
+      </div>
+      <div class="signature text-[10.5px]" style="color: rgba(246,241,231,0.7);">
+        Norma ISO/IEC 14543 — el único estándar abierto reconocido por aeropuertos, hoteles 5★ y museos del mundo.
+      </div>
+    </div>
+  </div>
+
+  <div class="px-12 pb-6 pt-3 flex justify-between items-center">
+    <span class="folio">DiraSmart · Proyectos KNX</span>
+    <span class="signature text-[9.5px]">— IX —</span>
+  </div>
+</section>
+
+
+<!-- ============================== PÁGINA 9 — VISITA TÉCNICA + CONTACTO ============================== -->
+<section class="page">
+  <header class="flex items-center justify-between px-12 pt-8 pb-2">
+    <img src="assets/dirasmart-logo-grey.png" alt="DiraSmart" class="h-6">
+    <div class="folio">El siguiente paso · 10</div>
+  </header>
+
+  <div class="px-12 mt-6 flex-1 flex flex-col justify-between">
+    <div class="grid grid-cols-12 gap-8 items-end pb-4">
+      <div class="col-span-3">
+        <div class="numeral">09</div>
+        <div class="eyebrow mt-3">El siguiente paso</div>
+      </div>
+      <div class="col-span-9">
+        <h2 class="display text-[26px] leading-[1.08] font-light text-ink tracking-[-0.01em]">
+          Una visita técnica. <span class="ital text-muted">Sin compromiso. Sin costo.</span>
+        </h2>
+        <p class="text-[10.5px] text-muted mt-2 leading-relaxed max-w-[5in]">
+          Cuatro etapas claras. Un solo equipo certificado KNX en Panamá. Acompañamos desde la primera visita hasta la operación diaria.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 process cards bigger -->
+    <div class="grid grid-cols-4 gap-3">
+      <div class="bg-paper p-5" style="border: 1px solid var(--line);">
+        <div class="step-num">01</div>
+        <div class="eyebrow mt-3 mb-2">Visita técnica</div>
+        <p class="text-[10.5px] text-charcoal leading-snug">Evaluación del edificio, equipos existentes y necesidades reales. Sin maquillaje técnico.</p>
+        <div class="rule-light mt-3 pt-2 text-[9px] text-muted" style="line-height: 1.4;">
+          Duración: 1–2 horas en sitio · Sin costo · Reporte por email.
+        </div>
+      </div>
+      <div class="bg-paper p-5" style="border: 1px solid var(--line);">
+        <div class="step-num">02</div>
+        <div class="eyebrow mt-3 mb-2">Diseño y propuesta</div>
+        <p class="text-[10.5px] text-charcoal leading-snug">Plano KNX, equipos seleccionados con marca y modelo, presupuesto cerrado.</p>
+        <div class="rule-light mt-3 pt-2 text-[9px] text-muted" style="line-height: 1.4;">
+          Plazo: 7 días hábiles · Detalle por sector · Sin sorpresas.
+        </div>
+      </div>
+      <div class="bg-paper p-5" style="border: 1px solid var(--line);">
+        <div class="step-num">03</div>
+        <div class="eyebrow mt-3 mb-2">Instalación + ETS</div>
+        <p class="text-[10.5px] text-charcoal leading-snug">Coordinación con la obra. Programación con ETS oficial KNX. Pruebas.</p>
+        <div class="rule-light mt-3 pt-2 text-[9px] text-muted" style="line-height: 1.4;">
+          Equipo certificado · Habitación por habitación · Documentación.
+        </div>
+      </div>
+      <div class="bg-paper p-5" style="border: 1px solid var(--line);">
+        <div class="step-num">04</div>
+        <div class="eyebrow mt-3 mb-2">Soporte SLA</div>
+        <p class="text-[10.5px] text-charcoal leading-snug">Capacitación al equipo del cliente, manuales personalizados, soporte 24/7.</p>
+        <div class="rule-light mt-3 pt-2 text-[9px] text-muted" style="line-height: 1.4;">
+          Remoto + presencial · Tiempos garantizados · Repuestos.
+        </div>
+      </div>
+    </div>
+
+    <!-- Compromiso · garantías -->
+    <div class="mt-5 rule-thick pt-4">
+      <div class="grid grid-cols-12 gap-5 items-start">
+        <div class="col-span-3">
+          <div class="numeral">10</div>
+          <div class="eyebrow mt-3">Compromiso</div>
+        </div>
+        <div class="col-span-9 grid grid-cols-4 gap-4">
+          <div>
+            <div class="display text-[18px] leading-none font-light text-ink">24<span class="text-[12px] text-muted ml-1">meses</span></div>
+            <div class="eyebrow mt-2 mb-1">Garantía equipo</div>
+            <p class="text-[9.5px] text-muted leading-snug">Todo dispositivo KNX, DALI y BACnet instalado, contra defectos de fábrica.</p>
+          </div>
+          <div>
+            <div class="display text-[18px] leading-none font-light text-ink">12<span class="text-[12px] text-muted ml-1">meses</span></div>
+            <div class="eyebrow mt-2 mb-1">Programación</div>
+            <p class="text-[9.5px] text-muted leading-snug">Ajustes de escenas, lógica y configuración sin costo durante el primer año.</p>
+          </div>
+          <div>
+            <div class="display text-[18px] leading-none font-light text-ink">4<span class="text-[12px] text-muted ml-1">horas</span></div>
+            <div class="eyebrow mt-2 mb-1">Respuesta SLA</div>
+            <p class="text-[9.5px] text-muted leading-snug">Tiempo máximo de respuesta a incidente crítico en contratos de soporte.</p>
+          </div>
+          <div>
+            <div class="display text-[18px] leading-none font-light text-ink">100<span class="text-[12px] text-muted ml-1">%</span></div>
+            <div class="eyebrow mt-2 mb-1">Documentación</div>
+            <p class="text-[9.5px] text-muted leading-snug">Planos as-built, mapa de objetos BACnet y archivo ETS entregados al cierre.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Showroom callout -->
+    <div class="mt-5 grid grid-cols-12 gap-5 items-stretch">
+      <div class="col-span-7 bg-cream-deep p-6" style="border: 1px solid var(--line);">
+        <div class="eyebrow mb-2">Showroom Panamá</div>
+        <h3 class="display text-[22px] leading-tight font-light text-ink">
+          Conozca el catálogo <span class="ital text-muted">antes de tomar una decisión.</span>
+        </h3>
+        <p class="text-[10.5px] mt-3 text-charcoal leading-relaxed">
+          Disponemos de un showroom funcional con instalaciones KNX reales: pantallas Gira G1, botoneras Lithoss en bronce, cobre y latón, escenas de iluminación y control climático. Agende una visita para conocer los productos en operación.
+        </p>
+        <div class="rule mt-4 pt-3 grid grid-cols-2 gap-4 text-[10px]">
+          <div>
+            <div class="text-[8.5px] uppercase tracking-widest text-muted mb-1">Horario</div>
+            <div class="text-ink font-medium">Lun–Vie · 9 a 17h</div>
+          </div>
+          <div>
+            <div class="text-[8.5px] uppercase tracking-widest text-muted mb-1">Cita previa</div>
+            <div class="text-ink font-medium">WhatsApp +507 6595-6439</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-5 bg-ink p-6 flex flex-col justify-between" style="color: var(--cream);">
+        <div>
+          <div class="eyebrow eyebrow-ink mb-2">Contacto comercial</div>
+          <h3 class="display text-[22px] leading-tight font-light">Hablemos.</h3>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <div class="eyebrow eyebrow-ink mb-1">WhatsApp · Tel</div>
+            <div class="display text-[18px] leading-tight">+507 6595-6439</div>
+          </div>
+          <div>
+            <div class="eyebrow eyebrow-ink mb-1">Email comercial</div>
+            <div class="display text-[13px] leading-tight">comercial@dirasmart.com</div>
+          </div>
+          <div>
+            <div class="eyebrow eyebrow-ink mb-1">Web</div>
+            <div class="display text-[13px] leading-tight">dirasmart.com</div>
+            <div class="text-[10px]" style="color: rgba(246,241,231,0.7);">Panama City, Panamá</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-12 pb-6 pt-3 rule-light flex justify-between items-center">
+    <span class="folio">© 2026 DiraSmart · KNX Partner certificado</span>
+    <span class="signature text-[9.5px]">— X · Fin —</span>
+  </div>
+</section>
+
+</body>
+</html>
